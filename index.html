@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Soft drifting background particles -->
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="float-dot dot-1"></span>
+    <span class="float-dot dot-2"></span>
+    <span class="float-dot dot-3"></span>
+    <span class="float-dot dot-4"></span>
+    <span class="float-dot dot-5"></span>
+    <span class="float-dot dot-6"></span>
+  </div>
+
+  <!-- Floating Heart & Flower Overlay -->
+  <div id="petal-overlay" class="petal-overlay" aria-hidden="true"></div>
+
+  <!-- Background Audio -->
+  <audio id="bg-music" preload="auto" loop></audio>
+
+  <!-- Opening Screen -->
+  <section id="opening-screen" class="opening-screen" aria-label="Opening">
+    <div class="opening-card">
+      <div class="envelope-icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="56" height="56" fill="none">
+          <rect x="6" y="14" width="52" height="36" rx="8" fill="#FFF7F8" stroke="#E5A3B0" stroke-width="2.5" />
+          <path d="M9 17L32 35L55 17" stroke="#E5A3B0" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <path
+            d="M32 39.5C32 39.5 25 34.8 25 30.6C25 28.4 26.7 26.8 28.8 26.8C30.1 26.8 31.3 27.5 32 28.5C32.7 27.5 33.9 26.8 35.2 26.8C37.3 26.8 39 28.4 39 30.6C39 34.8 32 39.5 32 39.5Z"
+            fill="#E88B9C" />
+        </svg>
+      </div>
+      <p class="opening-text">I made something for you. Open it whenever you feel like.</p>
+      <button id="open-btn" class="primary-btn" type="button">
+        <span>Open</span>
+        <svg class="btn-note" viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+          <path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <circle cx="6.5" cy="18.5" r="2.5" stroke="currentColor" stroke-width="2" />
+          <circle cx="16.5" cy="16.5" r="2.5" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Story Content -->
+  <main id="main-content" class="main-content is-hidden">
+    <!-- Section 1: Polaroids -->
+    <section class="story-section reveal" aria-labelledby="photos-heading">
+      <h2 id="photos-heading" class="handwritten section-title">Just you</h2>
+
+      <div id="featured-polaroids" class="polaroid-grid"></div>
+
+      <!-- Scrapbook gallery for all additional photos/videos in /photos -->
+      <div id="extra-moments-wrap" class="extra-moments-wrap is-hidden">
+        <p class="subtle-hint">More of you</p>
+        <div id="moments-gallery" class="moments-gallery"></div>
+      </div>
+    </section>
+
+    <!-- Section 2: Flip Cards -->
+    <section class="story-section reveal" aria-labelledby="lovely-heading">
+      <h2 id="lovely-heading" class="handwritten section-title">How lovely you are</h2>
+      <p class="subtle-hint">Tap each card to flip</p>
+
+      <div class="flip-cards-list">
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front pastel-peach">
+              <span class="card-corner tl" aria-hidden="true">&#10022;</span>
+              <span class="card-corner br" aria-hidden="true">&#9825;</span>
+              <span class="card-num">01</span>
+              <span class="flip-prompt">tap to flip</span>
+            </div>
+            <div class="flip-face flip-back pastel-peach">
+              <span class="card-back-ornament" aria-hidden="true">&#10047;</span>
+              <span class="flip-message">You make random things sound fun.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front pastel-lavender">
+              <span class="card-corner tl" aria-hidden="true">&#10022;</span>
+              <span class="card-corner br" aria-hidden="true">&#9825;</span>
+              <span class="card-num">02</span>
+              <span class="flip-prompt">tap to flip</span>
+            </div>
+            <div class="flip-face flip-back pastel-lavender">
+              <span class="card-back-ornament" aria-hidden="true">&#10047;</span>
+              <span class="flip-message">Spamming stickers of your photos is my favourite language.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" role="button" tabindex="0" aria-pressed="false">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-front pastel-blush">
+              <span class="card-corner tl" aria-hidden="true">&#10022;</span>
+              <span class="card-corner br" aria-hidden="true">&#9825;</span>
+              <span class="card-num">03</span>
+              <span class="flip-prompt">tap to flip</span>
+            </div>
+            <div class="flip-face flip-back pastel-blush">
+              <span class="card-back-ornament" aria-hidden="true">&#10047;</span>
+              <span class="flip-message">You're pretty, and it's not just your face.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Her Pretty Eyes -->
+    <section class="story-section reveal" aria-labelledby="eyes-heading">
+      <h2 id="eyes-heading" class="handwritten section-title">Your eyes</h2>
+      <article class="eyes-card">
+        <span class="eyes-ornament" aria-hidden="true">&#10047;</span>
+        <p class="eyes-text">
+          I don't even know how to explain what your eyes do to me. They're so pretty that one look makes all the noise in my head go quiet—and suddenly my whole day feels calm.
+        </p>
+      </article>
+    </section>
+
+    <!-- Section 3: Memories -->
+    <section class="story-section reveal" aria-labelledby="memories-heading">
+      <h2 id="memories-heading" class="handwritten section-title">Before the match</h2>
+      <div class="memories-stack">
+        <article class="memory-card">
+          <span class="memory-sparkle" aria-hidden="true">&#10022;</span>
+          <p class="memory-text">I didn't come back to Free Fire for the game.</p>
+        </article>
+        <article class="memory-card">
+          <span class="memory-sparkle" aria-hidden="true">&#10022;</span>
+          <p class="memory-text">The best part was always the lobby, before the match began.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Questions -->
+    <section class="story-section reveal" aria-labelledby="questions-heading">
+      <h2 id="questions-heading" class="handwritten section-title">If you ever wondered</h2>
+      <p class="subtle-hint">Tap to reveal my answer</p>
+
+      <div class="qa-list">
+        <div class="qa-item">
+          <button class="qa-question" type="button" aria-expanded="false">
+            <span>Do you know when my day gets better?</span>
+            <span class="qa-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-answer-wrap">
+            <div class="qa-answer-inner">
+              <p class="qa-answer">When your name lights up my screen.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-question" type="button" aria-expanded="false">
+            <span>What do I wish for you?</span>
+            <span class="qa-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-answer-wrap">
+            <div class="qa-answer-inner">
+              <p class="qa-answer">A heart that feels light again.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-item">
+          <button class="qa-question" type="button" aria-expanded="false">
+            <span>Do you have to feel the same?</span>
+            <span class="qa-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="qa-answer-wrap">
+            <div class="qa-answer-inner">
+              <p class="qa-answer">No. Your feelings are yours.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Letter -->
+    <section class="story-section reveal" aria-labelledby="letter-heading">
+      <h2 id="letter-heading" class="handwritten section-title">A note for you</h2>
+      <article class="letter-paper">
+        <div class="letter-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="#E692A3">
+            <path
+              d="M12 21s-7.5-4.7-9.5-9.2C1 8.5 3.1 5 6.6 5c2 0 3.6 1.1 4.4 2.5C11.8 6.1 13.4 5 15.4 5 18.9 5 21 8.5 19.5 11.8 17.5 16.3 12 21 12 21z" />
+          </svg>
+        </div>
+        <p class="letter-body">
+          I don't know when it happened. Somewhere between the teasing and the laughs, you became my favourite part of
+          the day. I'm not asking you to forget your past or cross your boundaries. I just wanted you to know that
+          someone saw you, really saw you, and thought you were wonderful.
+        </p>
+      </article>
+    </section>
+
+    <!-- Section 6: Ending (populated dynamically from ENDING in script.js) -->
+    <section id="ending-section" class="story-section ending-section reveal" aria-label="Ending">
+      <div id="ending-container" class="ending-card"></div>
+    </section>
+  </main>
+
+  <!-- Floating Music Control -->
+  <button id="music-pill" class="music-pill is-hidden" type="button" aria-label="Pause music" aria-pressed="true">
+    <span class="eq-bars" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+    <span id="music-status" class="music-status">Playing</span>
+  </button>
+
+  <!-- Lightbox for full photo/video viewing -->
+  <div id="lightbox" class="lightbox is-hidden" role="dialog" aria-modal="true" aria-label="Memory view">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" class="lightbox-img is-hidden" src="" alt="Photo" />
+      <video id="lightbox-video" class="lightbox-img is-hidden" controls playsinline></video>
+      <figcaption id="lightbox-caption" class="lightbox-caption is-hidden"></figcaption>
+    </figure>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
